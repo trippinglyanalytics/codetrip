@@ -15,3 +15,13 @@ test('earth-tone Arial theme and built assets', () => {
   assert.ok(css.includes('#596641') && css.includes('#f6eddd'));
   for (const file of ['index.html','style.css','script.js']) assert.ok(fs.existsSync('dist/'+file), file);
 });
+
+test('all internal project links build and Mad-Libs story escapes markup via text output', async () => {
+  const links=[...html.matchAll(/href="(projects\/[^"]+\.html)"/g)].map(x=>x[1]);
+  assert.equal(new Set(links).size,10);
+  for(const file of links) assert.ok(fs.existsSync('dist/'+file),file);
+  const game=await import('../projects/mad-libs.js');
+  assert.ok(game.default.story({relative:'Auntie',noun:'friends'}).includes('Dear Auntie'));
+  assert.ok(game.default.story({relative:'<b>Hi</b>'}).includes('<b>Hi</b>'));
+  const js=fs.readFileSync('projects/mad-libs.js','utf8');assert.ok(js.includes('out.textContent=story(words)') && js.includes('form.reset()') && !js.includes('innerHTML'));
+});

@@ -20,4 +20,5 @@ for (const file of files) {
   fs.copyFileSync(source, target);
 }
 
-console.log('Build complete. Static files copied to dist/.');
+fs.cpSync(path.join(root, 'projects'), path.join(dist, 'projects'), { recursive: true });
+console.log('Build complete. Static files and internal projects copied to dist/.');
