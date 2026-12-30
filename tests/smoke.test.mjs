@@ -27,3 +27,5 @@ test('all internal project links build and Mad-Libs story escapes markup via tex
 });
 
 test('Magic 8-Ball answers and matching deck',async()=>{const m=await import('../projects/magic-8-ball.js'),g=await import('../projects/matching-game.js');assert.equal(m.default.getAnswer(''),'You need to ask a question!');assert.equal(m.default.getAnswer('Question',()=>0),'As I see it, yes');const deck=g.default.makeDeck();assert.equal(deck.length,12);for(let i=0;i<6;i++)assert.equal(deck.filter(x=>x===i).length,2);});
+
+test('all project cards retain headings',()=>{const cards=[...html.matchAll(/<article class="project"[^>]*>[\s\S]*?<\/article>/g)];assert.equal(cards.length,14);for(const c of cards){assert.ok(c[0].includes('<h3>'));assert.ok(c[0].includes('href="projects/'));}});
