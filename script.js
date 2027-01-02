@@ -1,20 +1,6 @@
 (function () {
   'use strict';
 
-  // Play the silent introduction once, only when visible and motion/data preferences allow it.
-  const welcome = document.getElementById('welcome-video');
-  if (welcome && !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !navigator.connection?.saveData && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        welcome.muted = true;
-        welcome.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
-      }
-    }, { threshold: 0.25 });
-    observer.observe(welcome);
-  }
-
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 

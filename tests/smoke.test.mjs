@@ -144,15 +144,3 @@ test('the build contains only public files', () => {
   for (const file of files) assert.ok(!/(^|\/)\.|\.(md|mjs|json|ya?ml|conf|env|log)$|Dockerfile|node_modules|tests|scripts/i.test(file), file);
   assert.ok(files.includes('404.html') && read('404.html').includes('noindex'));
 });
-
-
-test('welcome video is responsive, muted, controllable, and included with poster', () => {
-  const video = html.match(/<video id="welcome-video"[\s\S]*?<\/video>/)[0];
-  for (const attribute of ['preload="none"', 'muted', 'playsinline', 'controls', 'poster="projects/forest-welcome-poster.webp"']) assert.ok(video.includes(attribute), attribute);
-  assert.ok(!/\b(?:autoplay|loop)\b/.test(video));
-  assert.ok(video.includes('src="projects/forest-welcome.mp4" type="video/mp4"'));
-  assert.ok(fs.statSync('dist/projects/forest-welcome.mp4').size < 3_000_000);
-  assert.ok(fs.existsSync('dist/projects/forest-welcome-poster.webp'));
-  const js = fs.readFileSync('script.js', 'utf8');
-  assert.ok(js.includes('prefers-reduced-motion: reduce') && js.includes('saveData') && js.includes('IntersectionObserver'));
-});
