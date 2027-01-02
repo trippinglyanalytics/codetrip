@@ -83,6 +83,14 @@ a:hover { text-decoration-thickness: 2px; }
 /* Hero */
 .hero, .page-hero { background: var(--forest); color: var(--offwhite); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 72px; padding-block: 72px 80px; }
+/* Welcome video preserves the full landscape composition and remains controllable. */
+.hero-video { width: min(var(--max), 100% - 48px); margin-inline: auto; padding-top: 28px; }
+.hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--forest); border: 1px solid var(--trim); border-radius: var(--radius); }
+.hero:has(.hero-video) .wrap { padding-top: 40px; }
+@media (max-width: 720px) {
+  .hero-video { width: calc(100% - 32px); padding-top: 16px; }
+  .hero:has(.hero-video) .wrap { padding-top: 28px; }
+}
 .hero h1 { max-width: 15em; margin-bottom: 22px; }
 .hero h1 span { display: block; color: var(--gold); }
 .hero .lede { max-width: 38em; margin-bottom: 32px; color: var(--cream); font-size: 1.15rem; }

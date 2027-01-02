@@ -17,7 +17,7 @@ const files = [
   'robots.txt',
   'sitemap.xml'
 ];
-const projectFileTypes = new Set(['.html', '.js', '.svg', '.webp', '.jpg', '.png', '.pdf']);
+const projectFileTypes = new Set(['.html', '.js', '.svg', '.webp', '.jpg', '.png', '.pdf', '.mp4']);
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
