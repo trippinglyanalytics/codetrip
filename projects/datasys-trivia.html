@@ -1,8 +1,108 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Systems trivia | Trippingly Analytics</title><link rel="stylesheet" href="../style.css"><style>.detail-hero{padding:38px 0 46px}.detail-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:15px}.detail-content{max-width:880px}.detail-content .project{margin:18px 0;padding:clamp(20px,4vw,34px)}.detail-content .project p:last-child{margin-bottom:0}.detail-content li{margin:8px 0}.detail-content a{overflow-wrap:anywhere}.detail-content h2{font-size:1.65rem}.detail-content h3{margin-top:20px}.detail-content form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields label{font-weight:bold;display:block}.fields input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ac9a7a;border-radius:7px;font:inherit;background:#fffdfa;color:#342c20}.detail-content button{font:inherit;cursor:pointer;background:#596641;color:white}.story{white-space:pre-wrap;background:#f6eddd;border:1px solid #d8cbb2;padding:24px;border-radius:10px;min-height:100px;line-height:1.65}.detail-content [hidden]{display:none!important}@media(max-width:520px){.fields{grid-template-columns:1fr}.detail-hero{padding:26px 0 32px}}.quiz-options{display:grid;gap:10px;margin:14px 0}.quiz-options label,.topic-choice{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f6eddd;border:1px solid #d8cbb2;border-radius:6px}.quiz-options input,.topic-choice input{accent-color:#596641;flex:none}.quiz-setup select,.quiz-setup input[type=number]{margin:6px 0;padding:10px;font:inherit;border:1px solid #ac9a7a;border-radius:6px;background:white}.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.quiz-summary li{padding:8px;border-bottom:1px solid #d8cbb2}.quiz-actions{display:flex;gap:12px;flex-wrap:wrap}</style></head><body><header class="hero"><div class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="mark">TA</span> Trippingly Analytics</a><div class="navlinks"><a href="../index.html#projects">All projects</a><a href="../index.html#about">About me</a></div></nav><div class="detail-hero"><p class="eyebrow">Python · AI-assisted learning project</p><h1>Data Systems trivia game</h1><p class="intro" style="margin:0">Practice database fundamentals with 35 study questions across ten topics.</p></div></div></header>
-<main class="section"><div class="wrap detail-content"><section class="project" id="quiz"><h2>Play the quiz</h2><p>Independent educational practice, not official CompTIA exam questions or a certification exam. No account or database connection is needed; results stay in this browser session.</p>
-<form id="setup" class="quiz-setup"><label for="mode">Mode</label><select id="mode"><option value="study">Study — immediate explanations</option><option value="exam">Practice exam — results at end</option></select>
-<fieldset><legend>Topics (choose one or more)</legend><div id="topics" class="topic-grid"></div></fieldset><div class="quiz-actions"><button type="button" id="select-all" class="btn">Select all</button><button type="button" id="clear-all" class="btn">Clear selection</button></div>
-<label for="count">Question count</label><input id="count" type="number" min="1" max="35" value="5" required><p id="availability" aria-live="polite"></p><button type="submit" class="btn" id="start">Start round</button></form>
-<div id="round" hidden><p id="progress" class="eyebrow"></p><h3 id="prompt" tabindex="-1"></h3><form id="answer-form"><div id="options" class="quiz-options"></div><button id="submit-answer" type="submit" class="btn">Submit answer</button></form><p id="feedback" class="story" aria-live="polite" hidden></p><button id="next" type="button" class="btn" hidden>Next question</button><p><button id="cancel" type="button" class="btn">Start a new round</button></p></div>
-<div id="summary" hidden class="quiz-summary"><h3 id="score" tabindex="-1"></h3><h4>Performance by topic</h4><ul id="breakdown"></ul><h4>Review missed questions</h4><div id="missed"></div><button id="restart" class="btn" type="button">Play again</button></div></section>
-<section class="project"><h2>How I built it</h2><p>The original AI-assisted Python terminal project separates quiz orchestration, question data, and utility functions. It uses randomized question selection, input validation and topic-based scoring. A separate PostgreSQL helper reads connection settings from environment variables; this browser adaptation does not connect to a database or imply that score persistence was implemented.</p><h3>Development progression</h3><p>The earlier terminal prototype used a seven-question list, random ordering, an introductory Quiz class, and a simple score counter. The later modular version expanded to 35 questions, topic filtering, study and exam modes, and detailed review. <a href="python-fundamentals.html">Explore my Python foundations</a>.</p><p>Public demo: adapted from the original uploaded question bank and project logic, with a few wording clarifications. Original source files remain private.</p></section><p><a href="../index.html#projects" style="font-weight:bold;color:var(--teal)">Back to all projects</a></p></div></main><script defer src="datasys-bank.js"></script><script defer src="datasys-trivia.js"></script><footer class="footer"><div class="wrap"><span>Trippingly Analytics · Established 2024</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Data Systems trivia | Trippingly Analytics</title>
+  <meta name="description" content="Practice database fundamentals with a 35-question quiz across ten topics, in study or practice-exam mode with scoring and missed-question review.">
+  <link rel="canonical" href="https://trippinglyanalytics.com/projects/datasys-trivia.html">
+  <meta name="theme-color" content="#243b2a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trippingly Analytics">
+  <meta property="og:title" content="Data Systems trivia | Trippingly Analytics">
+  <meta property="og:description" content="Practice database fundamentals with a 35-question quiz across ten topics, in study or practice-exam mode with scoring and missed-question review.">
+  <meta property="og:url" content="https://trippinglyanalytics.com/projects/datasys-trivia.html">
+  <meta property="og:image" content="https://trippinglyanalytics.com/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaMar Triplett, Trippingly Analytics: turning complex data into confident decisions">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="36" height="36">Trippingly Analytics</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
+      <ul class="nav-list" id="site-menu">
+        <li><a href="../index.html#expertise">Expertise</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-email" href="mailto:lamartriplett@trippinglyanalytics.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>All projects</a>
+      <p class="byline">Python · AI-assisted learning project</p>
+      <h1>Data Systems trivia game</h1>
+      <p class="lede">Practice database fundamentals with 35 study questions across ten topics.</p>
+    </div>
+  </div>
+  <div class="wrap page">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>AI-assisted learning project</dd></div>
+      <div><dt>Tools</dt><dd>Python original; JavaScript browser version</dd></div>
+      <div><dt>Content</dt><dd>35 questions, ten topics</dd></div>
+    </dl>
+<section id="quiz">
+      <h2>Play the quiz</h2>
+      <p>Independent educational practice, not official CompTIA exam questions or a certification exam. No account or database connection is needed; results stay in this browser session.</p>
+      <form id="setup" class="quiz-setup">
+        <div><label for="mode">Mode</label><select id="mode"><option value="study">Study: immediate explanations</option><option value="exam">Practice exam: results at end</option></select></div>
+        <fieldset><legend>Topics (choose one or more)</legend><div id="topics" class="topic-grid"></div></fieldset>
+        <div class="actions"><button type="button" id="select-all" class="btn">Select all</button><button type="button" id="clear-all" class="btn">Clear selection</button></div>
+        <div><label for="count">Question count</label><input id="count" type="number" min="1" max="35" value="5" required></div>
+        <p id="availability" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary" id="start">Start round</button>
+      </form>
+      <div id="round" class="stack" hidden>
+        <p id="progress" class="label"></p>
+        <h3 id="prompt" tabindex="-1"></h3>
+        <form id="answer-form"><div id="options" class="quiz-options" role="group" aria-labelledby="prompt"></div><button id="submit-answer" type="submit" class="btn btn-primary">Submit answer</button></form>
+        <p id="feedback" class="output" aria-live="polite" hidden></p>
+        <div class="actions"><button id="next" type="button" class="btn btn-primary" hidden>Next question</button><button id="cancel" type="button" class="btn">Start a new round</button></div>
+      </div>
+      <div id="summary" class="quiz-summary stack" hidden>
+        <h3 id="score" tabindex="-1"></h3>
+        <h4>Performance by topic</h4>
+        <ul id="breakdown"></ul>
+        <h4>Review missed questions</h4>
+        <div id="missed"></div>
+        <button id="restart" class="btn btn-primary" type="button">Play again</button>
+      </div>
+    </section>
+    <section>
+      <h2>How I built it</h2>
+      <p>The original AI-assisted Python terminal project keeps the quiz flow, question data, and utility functions separate. It picks questions at random, validates input, and scores by topic. A separate PostgreSQL helper reads connection settings from environment variables. I'm not claiming the original saved scores to a database, and this browser version doesn't connect to one.</p>
+      <h3>Development progression</h3>
+      <p>The first terminal prototype had seven questions in random order, an introductory Quiz class, and a simple score counter. The later version grew to 35 questions and added topic filters, study and exam modes, and a detailed review. <a href="python-fundamentals.html">Explore my Python foundations</a>.</p>
+      <p class="note">This public demo is adapted from my original question bank and project logic, with a few wording clarifications. The original source files are private.</p>
+    </section>
+    <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>Back to all projects</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
+    <ul>
+      <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+<script src="datasys-bank.js" defer></script>
+<script src="datasys-trivia.js" defer></script>
+</body>
+</html>

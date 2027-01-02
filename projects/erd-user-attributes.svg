@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="225.0 75.0 430.0 300.0" role="img" aria-labelledby="title"><title id="title">User account and attributes</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#675a46"/></marker></defs><rect x="225.0" y="75.0" width="430.0" height="300.0" rx="12" fill="#fffdfa"/>
-<polyline points="383.0,323.9 270.0,250.0 300.0,200.0 321.7,160.0" fill="none" stroke="#675a46" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="390.0,130.0 510.0,150.0" fill="none" stroke="#675a46" stroke-width="2" stroke-linejoin="round"/>
-<rect x="270.0" y="100.0" width="120.0" height="60.0" fill="#decfac" stroke="#596641" stroke-width="1.8"/>
-<text x="330.0" y="130.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">User</text>
-<ellipse cx="570.0" cy="150.0" rx="60.0" ry="30.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
-<text x="570.0" y="150.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Email</text>
-<polygon points="340.0,300.0 430.0,350.0 250.0,350.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
-<text x="340.0" y="336.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Password</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="225.0 75.0 430.0 300.0" role="img" aria-labelledby="title"><title id="title">User account and attributes</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#42634a"/></marker></defs><rect x="225.0" y="75.0" width="430.0" height="300.0" rx="12" fill="#ffffff"/>
+<polyline points="383.0,323.9 270.0,250.0 300.0,200.0 321.7,160.0" fill="none" stroke="#42634a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="390.0,130.0 510.0,150.0" fill="none" stroke="#42634a" stroke-width="2" stroke-linejoin="round"/>
+<rect x="270.0" y="100.0" width="120.0" height="60.0" fill="#e2ece0" stroke="#42634a" stroke-width="1.8"/>
+<text x="330.0" y="130.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">User</text>
+<ellipse cx="570.0" cy="150.0" rx="60.0" ry="30.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
+<text x="570.0" y="150.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Email</text>
+<polygon points="340.0,300.0 430.0,350.0 250.0,350.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
+<text x="340.0" y="336.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Password</text>
 </svg>

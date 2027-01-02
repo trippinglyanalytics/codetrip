@@ -1,15 +1,130 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Django Tutorials deployment | Trippingly Analytics</title><link rel="stylesheet" href="../style.css"><style>.detail-hero{padding:38px 0 46px}.detail-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:15px}.detail-content{max-width:880px}.detail-content .project{margin:18px 0;padding:clamp(20px,4vw,34px)}.detail-content .project p:last-child{margin-bottom:0}.detail-content li{margin:8px 0}.detail-content a{overflow-wrap:anywhere}.detail-content h2{font-size:1.65rem}.detail-content h3{margin-top:20px}.detail-content form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields label{font-weight:bold;display:block}.fields input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ac9a7a;border-radius:7px;font:inherit;background:#fffdfa;color:#342c20}.detail-content button{font:inherit;cursor:pointer;background:#596641;color:white}.story{white-space:pre-wrap;background:#f6eddd;border:1px solid #d8cbb2;padding:24px;border-radius:10px;min-height:100px;line-height:1.65}.detail-content [hidden]{display:none!important}@media(max-width:520px){.fields{grid-template-columns:1fr}.detail-hero{padding:26px 0 32px}}.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}.stage-grid .sample{padding:18px}.stage-grid .sample p{margin:10px 0 0}.stage-grid .sample h3{font-size:1.12rem;margin:8px 0}.stage-num{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:#596641}.pipeline{display:grid;gap:10px;max-width:660px;margin:18px auto;text-align:center}.pipeline div{padding:14px;background:#f6eddd;border:1px solid #d8cbb2;border-radius:8px}.pipeline .highlight{background:#596641;color:white;border-color:#596641}</style></head><body><header class="hero"><div class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="mark">TA</span> Trippingly Analytics</a><div class="navlinks"><a href="../index.html#projects">All projects</a><a href="../index.html#about">About me</a></div></nav><div class="detail-hero"><p class="eyebrow">DevOps · cloud deployment coursework</p><h1>Django Tutorials deployment progression</h1><p class="intro" style="margin:0">A four-stage learning project covering local containers, production-style serving, cloud migration steps, and orchestration.</p></div></div></header>
-<main class="section"><div class="wrap detail-content">
-<section class="project"><h2>Project overview</h2><p>The Django Tutorials application is a learning project with tutorial models, application routes, user views, and API serialization. The four workshop archives document the same application across successive deployment configurations. They provide evidence of infrastructure configuration and application packaging. Historical Week 2 screenshots also document a working AWS-hosted application and a successful API creation request.</p>
-<div class="stage-grid"><div class="sample"><span class="stage-num">Stage 01 · Local environment</span><h3>Docker Compose + PostgreSQL</h3><p>Containerized Django, a PostgreSQL service with a database health check, and pgAdmin for development. Dependency relationships and persistent volumes are declared in Compose.</p></div>
-<div class="sample"><span class="stage-num">Stage 02 · Web serving</span><h3>Gunicorn + Nginx</h3><p>Separate application and reverse-proxy containers. Gunicorn exposes the WSGI service internally, Nginx forwards HTTP traffic, and a shared volume supports static assets. Historical browser and API screenshots show this workshop running on AWS EC2.</p></div>
-<div class="sample"><span class="stage-num">Stage 03 · Cloud build</span><h3>Migration automation</h3><p>A cloud build configuration defines database migration and static-asset collection steps using a substituted image location. The application container binds Gunicorn to a platform-provided port.</p></div>
-<div class="sample"><span class="stage-num">Stage 04 · Orchestration</span><h3>Kubernetes</h3><p>A Deployment and LoadBalancer Service manifest defines one replica, container port, matching selectors, and a scheduling constraint. The workshop uses Django’s development server for the demonstration.</p></div></div>
-</section>
-<section class="project"><h2>Week 2: observed deployment evidence</h2><p>My uploaded workshop screenshots show the Tutorials application rendered in a browser at an AWS EC2 host. The Insomnia client shows a POST request returning <strong>HTTP 201 Created</strong> with a newly created tutorial object, and the browser displays the tutorial in its list.</p><div class="stage-grid"><div class="sample"><span class="stage-num">API test · historical screenshot</span><h3>201 Created</h3><p>POST request succeeded and returned a JSON record with an ID and published flag.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#342c20;color:white;padding:12px;border-radius:8px">HTTP 201 Created
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Django Tutorials deployment | Trippingly Analytics</title>
+  <meta name="description" content="Cloud deployment coursework in four stages: Docker Compose and PostgreSQL, Gunicorn and Nginx on AWS EC2, Cloud Build, and Kubernetes configuration.">
+  <link rel="canonical" href="https://trippinglyanalytics.com/projects/tutorials-devops.html">
+  <meta name="theme-color" content="#243b2a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trippingly Analytics">
+  <meta property="og:title" content="Django Tutorials deployment | Trippingly Analytics">
+  <meta property="og:description" content="Cloud deployment coursework in four stages: Docker Compose and PostgreSQL, Gunicorn and Nginx on AWS EC2, Cloud Build, and Kubernetes configuration.">
+  <meta property="og:url" content="https://trippinglyanalytics.com/projects/tutorials-devops.html">
+  <meta property="og:image" content="https://trippinglyanalytics.com/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaMar Triplett, Trippingly Analytics: turning complex data into confident decisions">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="36" height="36">Trippingly Analytics</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
+      <ul class="nav-list" id="site-menu">
+        <li><a href="../index.html#expertise">Expertise</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-email" href="mailto:lamartriplett@trippinglyanalytics.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>All projects</a>
+      <p class="byline">DevOps · cloud deployment coursework</p>
+      <h1>Django Tutorials deployment progression</h1>
+      <p class="lede">One Django application, configured for four deployment stages from local containers to Kubernetes.</p>
+    </div>
+  </div>
+  <div class="wrap page">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Coursework (bootcamp completed March 29, 2026)</dd></div>
+      <div><dt>Tools</dt><dd>Django, Docker, PostgreSQL, Nginx, Kubernetes</dd></div>
+      <div><dt>Status</dt><dd>Historical; not a live service</dd></div>
+    </dl>
+<section>
+      <h2>Project overview</h2>
+      <p>Django Tutorials is a learning application with tutorial models, application routes, user views, and API serialization. Over four workshops, I packaged and configured it for a new deployment environment each time.</p>
+      <div class="grid">
+        <div class="sample"><p class="label">Stage 01 · Local environment</p><h3>Docker Compose + PostgreSQL</h3><p>Containerized Django, a PostgreSQL service with a database health check, and pgAdmin for development. Compose declares the dependencies and persistent volumes.</p></div>
+        <div class="sample"><p class="label">Stage 02 · Web serving</p><h3>Gunicorn + Nginx</h3><p>Separate application and reverse-proxy containers. Gunicorn runs the WSGI service, Nginx forwards HTTP traffic, and a shared volume supports static assets. This stage ran on AWS EC2.</p></div>
+        <div class="sample"><p class="label">Stage 03 · Cloud build</p><h3>Migration automation</h3><p>A Cloud Build configuration defines database migration and static-asset collection steps. The container binds Gunicorn to a platform-provided port.</p></div>
+        <div class="sample"><p class="label">Stage 04 · Orchestration</p><h3>Kubernetes</h3><p>A Deployment and LoadBalancer Service manifest defines one replica, the container port, matching selectors, and a scheduling constraint. The workshop uses Django’s development server.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Deployment architecture</h2>
+      <div class="flow" role="img" aria-label="Django application code, Docker image packaging, cloud build migrations and static assets, then Kubernetes deployment and load balancer">
+        <div>Application source and dependencies</div><span aria-hidden="true">↓</span>
+        <div class="key"><strong>Docker image</strong><br>Package Django and its Python dependencies</div><span aria-hidden="true">↓</span>
+        <div>Cloud Build configuration<br>Database migration and static asset collection</div><span aria-hidden="true">↓</span>
+        <div>Kubernetes Deployment + LoadBalancer Service<br>Declarative workload and external service</div>
+      </div>
+      <p>The diagram summarizes how the coursework progressed. It does not show deployed infrastructure.</p>
+    </section>
+    <section>
+      <h2>Results from stage 2</h2>
+      <p>My Week 2 screenshots show the application open in a browser on an AWS EC2 host, and a POST request in Insomnia returning <strong>HTTP 201 Created</strong> with the new tutorial, which then appears in the browser list.</p>
+      <div class="grid">
+        <div class="sample">
+          <p class="label">API response</p>
+          <h3>201 Created</h3>
+          <pre class="code">HTTP 201 Created
 {
   "id": 1,
   "title": "Introduction to AWS",
   "published": true
-}</pre><p class="sample-foot">Illustrative excerpt reconstructed from the screenshot; host and author information omitted.</p></div><div class="sample"><span class="stage-num">Browser · historical screenshot</span><h3>Tutorials list</h3><ul><li>Introduction to AWS</li><li>Workshop entry</li></ul><p class="sample-foot">Reconstructed view of the observed list, not a live service.</p></div></div><p>These screenshots substantiate a historical successful API write and browser rendering. They do not establish current availability or the grade, and no direct connection to the original host was attempted.</p></section><section class="project"><h2>Deployment architecture</h2><div class="pipeline" role="img" aria-label="Django application code, Docker image packaging, cloud build migrations and static assets, then Kubernetes deployment and load balancer"><div>Application source &amp; dependencies</div><span aria-hidden="true">↓</span><div class="highlight"><strong>Docker image</strong><br>Package Django and its Python dependencies</div><span aria-hidden="true">↓</span><div>Cloud Build configuration<br>Database migration · static asset collection</div><span aria-hidden="true">↓</span><div>Kubernetes Deployment + LoadBalancer Service<br>Declarative workload and external service</div></div><p>The diagram summarizes the reviewed coursework progression; it is not a screenshot of deployed cloud infrastructure.</p></section>
-<section class="project"><h2>Training completion</h2><p>Nucamp Backend, SQL and DevOps with Python Bootcamp certificate of completion: March 29, 2026. This establishes bootcamp completion separately from the specific deployment evidence shown above.</p></section><section class="project"><h2>Verification and scope</h2><p>All four primary YAML configurations were parsed and the Kubernetes Deployment selector matched its pod labels. The source includes application models, serialization and routes. The Week 2 screenshots show historical AWS EC2 application rendering and a 201 Created response. The Week 3 and Week 4 configurations were inspected, but successful runtime deployment was not established. No cloud resources were provisioned for this portfolio review, no credentials or environment values are shown, and no current live deployment or automated application test result is represented as verified.</p><p>For a production-ready version, the next steps would include application tests, production WSGI serving, managed secrets, resilient deployment settings, and runtime verification.</p><p>Related: <a href="django.html">Django / Docker / AWS</a> · <a href="codetrip.html">CodeTrip CI/CD</a> · <a href="sql-backend.html">SQL and Flask APIs</a></p></section><p><a href="../index.html#projects" style="font-weight:bold;color:var(--teal)">Back to all projects</a></p></div></main><footer class="footer"><div class="wrap"><span>Trippingly Analytics · Established 2024</span></div></footer></body></html>
+}</pre>
+          <p class="sample-foot">Excerpt reconstructed from the screenshot, with host and author details omitted.</p>
+        </div>
+        <div class="sample">
+          <p class="label">Browser view</p>
+          <h3>Tutorials list</h3>
+          <ul><li>Introduction to AWS</li><li>Workshop entry</li></ul>
+          <p class="sample-foot">Reconstructed from the screenshot. This is not a live service.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>What is and isn't verified</h2>
+      <ul>
+        <li>Stage 2 ran on AWS EC2, as the screenshots show. They don't show that it's available today.</li>
+        <li>Stages 3 and 4 are configuration only. I haven't confirmed a successful runtime deployment for either one.</li>
+        <li>Nothing here shows a current live deployment or automated application test results.</li>
+        <li>Credentials, account details, and environment values are not shown.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Next steps</h2>
+      <p>Before I'd call this production-ready, it would need application tests, production WSGI serving at every stage, managed secrets, resilient deployment settings, and runtime verification.</p>
+      <p>I completed the Nucamp Backend, SQL and DevOps with Python Bootcamp on March 29, 2026. The certificate shows I finished the bootcamp. It's separate from the deployment evidence above.</p>
+      <p>Related: <a href="django.html">Django / Docker / AWS</a> · <a href="codetrip.html">CodeTrip CI/CD</a> · <a href="sql-backend.html">SQL and Flask APIs</a></p>
+    </section>
+    <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>Back to all projects</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
+    <ul>
+      <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>

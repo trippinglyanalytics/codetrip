@@ -1,5 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python fundamentals | Trippingly Analytics</title><link rel="stylesheet" href="../style.css"><style>.detail-hero{padding:38px 0 46px}.detail-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:15px}.detail-content{max-width:880px}.detail-content .project{margin:18px 0;padding:clamp(20px,4vw,34px)}.detail-content .project p:last-child{margin-bottom:0}.detail-content li{margin:8px 0}.detail-content a{overflow-wrap:anywhere}.detail-content h2{font-size:1.65rem}.detail-content h3{margin-top:20px}.detail-content form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields label{font-weight:bold;display:block}.fields input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ac9a7a;border-radius:7px;font:inherit;background:#fffdfa;color:#342c20}.detail-content button{font:inherit;cursor:pointer;background:#596641;color:white}.story{white-space:pre-wrap;background:#f6eddd;border:1px solid #d8cbb2;padding:24px;border-radius:10px;min-height:100px;line-height:1.65}.detail-content [hidden]{display:none!important}@media(max-width:520px){.fields{grid-template-columns:1fr}.detail-hero{padding:26px 0 32px}}.quiz-options{display:grid;gap:10px;margin:14px 0}.quiz-options label,.topic-choice{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f6eddd;border:1px solid #d8cbb2;border-radius:6px}.quiz-options input,.topic-choice input{accent-color:#596641;flex:none}.quiz-setup select,.quiz-setup input[type=number]{margin:6px 0;padding:10px;font:inherit;border:1px solid #ac9a7a;border-radius:6px;background:white}.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.quiz-summary li{padding:8px;border-bottom:1px solid #d8cbb2}.quiz-actions{display:flex;gap:12px;flex-wrap:wrap}</style></head><body><header class="hero"><div class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="mark">TA</span> Trippingly Analytics</a><div class="navlinks"><a href="../index.html#projects">All projects</a><a href="../index.html#about">About me</a></div></nav><div class="detail-hero"><p class="eyebrow">Python · backend foundations</p><h1>Python fundamentals and backend logic</h1><p class="intro" style="margin:0">From foundational coursework to modular, data-driven applications.</p></div></div></header>
-<main class="section"><div class="wrap detail-content"><section class="project"><h2>What I practiced</h2><p>My Python coursework included data structures, functions, control flow, modular packages, object-oriented programming, and search algorithms. These examples demonstrate programming fundamentals, not production services.</p><ul><li><strong>Modular application design:</strong> a terminal donation simulator separates the menu and donation workflow from registration and login functions, with in-memory state.</li><li><strong>Object-oriented programming:</strong> a simulated bank account extends a base user class with balance and transaction methods. This is an educational exercise, not a real financial or authentication system.</li><li><strong>Algorithms:</strong> linear and binary search demonstrate how data ordering and algorithm choice affect the number of comparisons.</li><li><strong>Iterative development:</strong> an initial seven-question flashcard prototype developed into the <a href="datasys-trivia.html">AI-assisted Data Systems trivia game</a>, with 35 questions and two modes.</li></ul></section>
-<section class="project"><h2>Interactive algorithm comparison</h2><p>Both approaches search the same sorted, fictional list of integers from 1 to 100. Choose a target to compare their actual search paths. Binary search requires ordered data; linear search does not.</p><form id="search-form"><label for="target">Target number (1–100)</label><input id="target" type="number" min="1" max="100" step="1" value="73" required style="max-width:180px;padding:12px;font:inherit;border:1px solid #ac9a7a;border-radius:6px"><button class="btn" type="submit">Compare searches</button></form>
-<div class="story" id="results" aria-live="polite" style="margin-top:16px">Choose a number and compare the algorithms.</div><p style="margin-top:12px">The browser demo is an adaptation of the underlying concepts from the Python coursework. The actual number of comparisons depends on the target.</p></section>
-<section class="project"><h2>Next development focus</h2><p>Build upon these fundamentals with persistent storage, tested APIs, secure authentication, and deployment. The original course files and example credentials are not included in this public showcase.</p></section><p><a href="../index.html#projects" style="font-weight:bold;color:var(--teal)">Back to all projects</a></p></div></main><script defer src="python-fundamentals.js"></script><footer class="footer"><div class="wrap"><span>Trippingly Analytics · Established 2024</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Python fundamentals | Trippingly Analytics</title>
+  <meta name="description" content="Python coursework covering modular design, object-oriented programming, and search algorithms, with an interactive linear and binary search comparison.">
+  <link rel="canonical" href="https://trippinglyanalytics.com/projects/python-fundamentals.html">
+  <meta name="theme-color" content="#243b2a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trippingly Analytics">
+  <meta property="og:title" content="Python fundamentals | Trippingly Analytics">
+  <meta property="og:description" content="Python coursework covering modular design, object-oriented programming, and search algorithms, with an interactive linear and binary search comparison.">
+  <meta property="og:url" content="https://trippinglyanalytics.com/projects/python-fundamentals.html">
+  <meta property="og:image" content="https://trippinglyanalytics.com/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaMar Triplett, Trippingly Analytics: turning complex data into confident decisions">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="36" height="36">Trippingly Analytics</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
+      <ul class="nav-list" id="site-menu">
+        <li><a href="../index.html#expertise">Expertise</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-email" href="mailto:lamartriplett@trippinglyanalytics.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>All projects</a>
+      <p class="byline">Python · backend foundations</p>
+      <h1>Python fundamentals and backend logic</h1>
+      <p class="lede">What I practiced in my Python coursework, with a search comparison you can run.</p>
+    </div>
+  </div>
+  <div class="wrap page">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Coursework</dd></div>
+      <div><dt>Tools</dt><dd>Python</dd></div>
+      <div><dt>Demo</dt><dd>Linear and binary search comparison</dd></div>
+    </dl>
+<section>
+      <h2>What I practiced</h2>
+      <p>My Python coursework covered data structures, functions, control flow, modular packages, object-oriented programming, and search algorithms. These are learning exercises, not production services.</p>
+      <ul>
+        <li><strong>Modular application design:</strong> a terminal donation simulator separates the menu and donation workflow from registration and login functions, with in-memory state.</li>
+        <li><strong>Object-oriented programming:</strong> a simulated bank account extends a base user class with balance and transaction methods. It isn't a real financial or authentication system.</li>
+        <li><strong>Algorithms:</strong> linear and binary search show how sorted data and the choice of algorithm change the number of comparisons.</li>
+        <li><strong>Iterative development:</strong> a seven-question flashcard prototype grew into the <a href="datasys-trivia.html">AI-assisted Data Systems trivia game</a>, with 35 questions and two modes.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Interactive algorithm comparison</h2>
+      <p>Both approaches search the same sorted list of integers from 1 to 100. Choose a target to compare the steps each one takes. Binary search requires ordered data; linear search does not.</p>
+      <form id="search-form">
+        <div><label for="target">Target number (1–100)</label><input id="target" type="number" min="1" max="100" step="1" value="73" required></div>
+        <button class="btn btn-primary" type="submit">Compare searches</button>
+      </form>
+      <div class="output" id="results" aria-live="polite">Choose a number and compare the algorithms.</div>
+      <p>The browser demo adapts concepts from my Python coursework. The number of comparisons depends on the target.</p>
+    </section>
+    <section>
+      <h2>Next development focus</h2>
+      <p>Next, I want to build on this with persistent storage, tested APIs, secure authentication, and deployment. The original course files and example credentials aren't included here.</p>
+    </section>
+    <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>Back to all projects</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
+    <ul>
+      <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+<script src="python-fundamentals.js" defer></script>
+</body>
+</html>

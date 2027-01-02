@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeTrip portfolio and CI/CD | Trippingly Analytics</title><link rel="stylesheet" href="../style.css"><style>.detail-hero{padding:38px 0 46px}.detail-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:15px}.detail-content{max-width:880px}.detail-content .project{margin:18px 0;padding:clamp(20px,4vw,34px)}.detail-content .project p:last-child{margin-bottom:0}.detail-content li{margin:8px 0}.detail-content a{overflow-wrap:anywhere}.detail-content h2{font-size:1.65rem}.detail-content h3{margin-top:20px}.detail-content form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields label{font-weight:bold;display:block}.fields input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ac9a7a;border-radius:7px;font:inherit;background:#fffdfa;color:#342c20}.detail-content button{font:inherit;cursor:pointer;background:#596641;color:white}.story{white-space:pre-wrap;background:#f6eddd;border:1px solid #d8cbb2;padding:24px;border-radius:10px;min-height:100px;line-height:1.65}.detail-content [hidden]{display:none!important}@media(max-width:520px){.fields{grid-template-columns:1fr}.detail-hero{padding:26px 0 32px}}</style></head><body><header class="hero"><div class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="mark">TA</span> Trippingly Analytics</a><div class="navlinks"><a href="../index.html#projects">All projects</a><a href="../index.html#about">About me</a></div></nav><div class="detail-hero"><p class="eyebrow">DevOps · personal project</p><h1>CodeTrip portfolio and CI/CD</h1><p class="intro" style="margin:0">A static portfolio designed for automated build, testing, and deployment.</p></div></div></header><main class="section"><div class="wrap detail-content"><section class="project"><h2>Architecture</h2><p>HTML, CSS and JavaScript are packaged into a static build directory. A CI workflow installs dependencies, builds the site and runs smoke tests. The repository also contains a Docker and Nginx deployment path.</p><p><b>Flow:</b> Commit → build → test → publish static output</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0" aria-label="Deployment stages"><div class="sample"><strong>1. Source</strong><p>Git commit or pull request</p></div><div class="sample"><strong>2. Build</strong><p>Node 20 and npm build</p></div><div class="sample"><strong>3. Test</strong><p>Smoke and functional tests</p></div><div class="sample"><strong>4. Publish</strong><p>Only the dist artifact</p></div></div><p>The CI workflow runs on branch pushes and pull requests. A separate Pages workflow runs on main, builds and tests, then uploads only the static output. Its permissions are limited to reading contents, deploying Pages, and obtaining the deployment identity token. Deployment concurrency prevents overlapping production releases.</p><p>The repository also contains a Nginx-based Dockerfile for a separate container deployment path. That path is not the live Pages deployment. The portfolio update is an AI-assisted collaboration, and cloud availability is verified separately from local build results.</p></section><section class="project"><h2>What visitors can explore</h2><p>This portfolio is the resulting user-facing project. The build checks verify navigation, required content and theme assets. The deployment pipeline is configured to publish tested site files rather than the entire repository.</p></section><div class="project"><h2>Further reading</h2><p><a href="https://github.com/trippinglyanalytics/codetrip" target="_blank" rel="noopener noreferrer">View original public repository</a></p></div><p><a href="../index.html#projects" style="font-weight:bold;color:var(--teal)">Back to all projects</a></p></div></main><footer class="footer"><div class="wrap"><span>Trippingly Analytics · Established 2024</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CodeTrip portfolio and CI/CD | Trippingly Analytics</title>
+  <meta name="description" content="How the Trippingly Analytics portfolio is built, tested, and deployed: a static Node build, automated tests, GitHub Actions, GitHub Pages, and Docker.">
+  <link rel="canonical" href="https://trippinglyanalytics.com/projects/codetrip.html">
+  <meta name="theme-color" content="#243b2a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trippingly Analytics">
+  <meta property="og:title" content="CodeTrip portfolio and CI/CD | Trippingly Analytics">
+  <meta property="og:description" content="How the Trippingly Analytics portfolio is built, tested, and deployed: a static Node build, automated tests, GitHub Actions, GitHub Pages, and Docker.">
+  <meta property="og:url" content="https://trippinglyanalytics.com/projects/codetrip.html">
+  <meta property="og:image" content="https://trippinglyanalytics.com/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaMar Triplett, Trippingly Analytics: turning complex data into confident decisions">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="36" height="36">Trippingly Analytics</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
+      <ul class="nav-list" id="site-menu">
+        <li><a href="../index.html#expertise">Expertise</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-email" href="mailto:lamartriplett@trippinglyanalytics.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>All projects</a>
+      <p class="byline">DevOps · personal project</p>
+      <h1>CodeTrip portfolio and CI/CD</h1>
+      <p class="lede">The site you're reading, and the pipeline that builds, tests, and deploys it.</p>
+    </div>
+  </div>
+  <div class="wrap page">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Personal project, live</dd></div>
+      <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Node, GitHub Actions</dd></div>
+      <div><dt>Hosting</dt><dd>GitHub Pages; separate Docker and Nginx path</dd></div>
+    </dl>
+<section>
+      <h2>Project overview</h2>
+      <p>CodeTrip is the repository behind this portfolio. The site is plain HTML, CSS, and JavaScript with no framework and no runtime dependencies. That keeps the path from commit to production short and repeatable.</p>
+      <p>This is the one project here that runs as a live site. The demos it hosts are examples, and each one is labeled.</p>
+    </section>
+    <section>
+      <h2>Build, test, and deploy</h2>
+      <div class="flow" role="img" aria-label="A commit is built into the dist folder, tested, and then published to GitHub Pages from the main branch">
+        <div><strong>Commit</strong><br>Any branch or pull request</div><span aria-hidden="true">↓</span>
+        <div><strong>Build</strong><br>Node script copies public files to dist</div><span aria-hidden="true">↓</span>
+        <div><strong>Test</strong><br>Content, links, metadata, and demo logic</div><span aria-hidden="true">↓</span>
+        <div class="key"><strong>Publish</strong><br>GitHub Pages, from main only</div>
+      </div>
+      <h3>Development</h3>
+      <p>Changes are made on a branch. The build script copies a fixed list of root files, plus the web, image, and PDF files in <code>projects</code>, into a clean <code>dist</code> folder. That keeps tests, scripts, and configuration out of the published site.</p>
+      <h3>Testing</h3>
+      <p>A CI workflow builds the site and runs the test suite on every branch push and pull request. The tests check page metadata, internal links, required notices, and the logic behind the interactive demos, including quiz scoring and search comparisons.</p>
+      <h3>Deployment</h3>
+      <p>A separate workflow runs on the main branch. It repeats the build and tests, then uploads only the static output. Its permissions are limited to reading contents, deploying Pages, and obtaining the deployment identity token. Only one production deployment runs at a time.</p>
+      <h3>Container path</h3>
+      <p>The repository also has a Dockerfile that builds the same output and serves it with Nginx. Use that one to run the site in a container; the live site is on GitHub Pages.</p>
+    </section>
+    <section>
+      <h2>Demonstrated capabilities</h2>
+      <ul>
+        <li>The site has to build and pass its tests before every release</li>
+        <li>The deployment job gets only the permissions it needs</li>
+        <li>GitHub Pages and the container image share one build script</li>
+        <li>Accessible, responsive pages work without a framework</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Supporting materials</h2>
+      <p><a href="https://github.com/trippinglyanalytics/codetrip" target="_blank" rel="noopener noreferrer">View the repository on GitHub</a></p>
+    </section>
+    <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>Back to all projects</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
+    <ul>
+      <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>
