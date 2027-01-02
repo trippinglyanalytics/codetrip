@@ -1,17 +1,17 @@
-# Portfolio Project: Cloud Deployment + CI/CD
+# CodeTrip: Trippingly Analytics portfolio
 
-This repository now includes everything needed to satisfy the project handoff brief via **both tracks**:
+Source for [trippinglyanalytics.com](https://trippinglyanalytics.com/), LaMar Triplett's analytics, project management, and technology portfolio. The site is static HTML, CSS, and JavaScript with no framework and no runtime dependencies.
 
-- **Path A (Cloud-ready):** Dockerized static portfolio application.
-- **Path B (CI/CD):** GitHub Actions workflow that runs build + test on every push/PR.
+## Structure
 
-## What is included
-
-- A responsive single-page portfolio site (`index.html`, `style.css`, `script.js`)
-- A Docker image definition for deployment (`Dockerfile`, `nginx.conf`)
-- A lightweight build pipeline (`npm run build`) that creates a `dist/` folder
-- A lightweight automated test suite (`npm test`) that validates core portfolio content
-- A GitHub Actions workflow (`.github/workflows/ci.yml`) that runs on push and pull requests
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Homepage, project library, about, and contact |
+| `projects/` | Project pages, demo scripts, images, and documents |
+| `style.css`, `script.js`, `icons.svg` | Shared design, navigation and filters, and icons |
+| `404.html`, `robots.txt`, `sitemap.xml` | Error page and search engine files |
+| `scripts/build.js` | Copies the public files into `dist/` |
+| `tests/` | Automated checks run against the build |
 
 ## Run locally
 
@@ -19,37 +19,32 @@ This repository now includes everything needed to satisfy the project handoff br
 npm ci
 npm run build
 npm test
-npm run dev
+python3 -m http.server 8080 --directory dist
 ```
 
-Then open: <http://localhost:8080>
+Then open <http://localhost:8080>.
+
+## Add a project
+
+1. Add `projects/<name>.html`, using an existing project page as the starting point. Give it a unique title, description, and canonical URL.
+2. Add a card to the project library in `index.html` with a `data-category` of `analytics`, `strategy`, `cybersecurity`, `backend`, `cloud`, or `interactive`.
+3. Add the page to `sitemap.xml`.
+4. Update the project counts in `tests/smoke.test.mjs` and the "Showing 6 of 20" text in `index.html`.
+
+New root-level files must also be added to the list in `scripts/build.js`, or they will not be published. Web, image, and PDF files in `projects/` are published automatically, so keep private or unredacted material out of that folder.
+
+## Deployment
+
+- **CI** (`.github/workflows/ci.yml`) builds and tests every branch push and pull request.
+- **GitHub Pages** (`.github/workflows/static.yml`) builds, tests, and publishes `dist/` when `main` is updated. The custom domain is configured in the repository's Pages settings.
+
+To roll back a release, revert the merge commit on `main`. The Pages workflow then republishes the previous version.
 
 ## Run with Docker
+
+The container builds the same `dist/` output and serves it with Nginx. It is separate from the live GitHub Pages deployment.
 
 ```bash
 docker build -t portfolio-app .
 docker run --rm -p 8080:80 portfolio-app
 ```
-
-Then open: <http://localhost:8080>
-
-## CI/CD workflow
-
-The workflow executes the following jobs:
-
-1. Install dependencies (`npm ci`)
-2. Build static assets (`npm run build`)
-3. Run tests (`npm test`)
-4. Store `dist/` as a workflow artifact
-
-This satisfies the required GitHub Actions pipeline with explicit **build** and **test** steps.
-
-## Suggested cloud deployment options
-
-You can ship this container image to:
-
-- **Azure App Service (Container)**
-- **Google Cloud Run**
-- **AWS ECS / Fargate**
-
-Because the app is static and served by Nginx, it is inexpensive and straightforward to run.

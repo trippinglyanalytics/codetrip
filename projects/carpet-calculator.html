@@ -1,1 +1,94 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock carpet website | Trippingly Analytics</title><link rel="stylesheet" href="../style.css"><style>.detail-hero{padding:38px 0 46px}.detail-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:15px}.detail-content{max-width:880px}.detail-content .project{margin:18px 0;padding:clamp(20px,4vw,34px)}.detail-content .project p:last-child{margin-bottom:0}.detail-content li{margin:8px 0}.detail-content a{overflow-wrap:anywhere}.detail-content h2{font-size:1.65rem}.detail-content h3{margin-top:20px}.detail-content form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields label{font-weight:bold;display:block}.fields input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ac9a7a;border-radius:7px;font:inherit;background:#fffdfa;color:#342c20}.detail-content button{font:inherit;cursor:pointer;background:#596641;color:white}.story{white-space:pre-wrap;background:#f6eddd;border:1px solid #d8cbb2;padding:24px;border-radius:10px;min-height:100px;line-height:1.65}.detail-content [hidden]{display:none!important}@media(max-width:520px){.fields{grid-template-columns:1fr}.detail-hero{padding:26px 0 32px}}</style></head><body><header class="hero"><div class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="mark">TA</span> Trippingly Analytics</a><div class="navlinks"><a href="../index.html#projects">All projects</a><a href="../index.html#about">About me</a></div></nav><div class="detail-hero"><p class="eyebrow">HTML, CSS &amp; JavaScript · practice</p><h1>Mock carpet website</h1><p class="intro" style="margin:0">An interactive recreation of the room-area calculation concept described in my LinkedIn project.</p></div></div></header><main class="section"><div class="wrap detail-content"><section class="project"><h2>Calculate two room areas</h2><p>Enter the room dimensions below. This small recreation demonstrates the calculation; the exact original source was not recovered. The example values are from the public project description.</p><form id="carpet-form"><div class="fields"><label>Room 1 width<input id="w1" type="number" min="0" max="10000" step="any" value="3" required></label><label>Room 1 length<input id="l1" type="number" min="0" max="10000" step="any" value="2" required></label><label>Room 2 width<input id="w2" type="number" min="0" max="10000" step="any" value="4" required></label><label>Room 2 length<input id="l2" type="number" min="0" max="10000" step="any" value="1" required></label></div><div class="actions"><button class="btn" type="submit">Calculate area</button></div><div id="carpet-result" class="story" aria-live="polite">Total area will appear here.</div></form></section><script>document.getElementById('carpet-form').addEventListener('submit',function(e){e.preventDefault();const n=['w1','l1','w2','l2'].map(id=>Number(document.getElementById(id).value)),a=n[0]*n[1],b=n[2]*n[3];document.getElementById('carpet-result').textContent='Room 1: '+a+' square units\nRoom 2: '+b+' square units\nTotal: '+(a+b)+' square units';});</script><p><a href="../index.html#projects" style="font-weight:bold;color:var(--teal)">Back to all projects</a></p></div></main><footer class="footer"><div class="wrap"><span>Trippingly Analytics · Established 2024</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mock carpet website | Trippingly Analytics</title>
+  <meta name="description" content="Calculate the combined area of two rooms with this small JavaScript recreation of an earlier practice website by LaMar Triplett.">
+  <link rel="canonical" href="https://trippinglyanalytics.com/projects/carpet-calculator.html">
+  <meta name="theme-color" content="#2f432b">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trippingly Analytics">
+  <meta property="og:title" content="Mock carpet website | Trippingly Analytics">
+  <meta property="og:description" content="Calculate the combined area of two rooms with this small JavaScript recreation of an earlier practice website by LaMar Triplett.">
+  <meta property="og:url" content="https://trippinglyanalytics.com/projects/carpet-calculator.html">
+  <meta property="og:image" content="https://trippinglyanalytics.com/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaMar Triplett, Trippingly Analytics: turning complex data into confident decisions">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="38" height="38">Trippingly Analytics</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
+      <ul class="nav-list" id="site-menu">
+        <li><a href="../index.html#expertise">Expertise</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-email" href="mailto:lamartriplett@trippinglyanalytics.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>All projects</a>
+      <p class="byline">HTML, CSS &amp; JavaScript · practice</p>
+      <h1>Mock carpet website</h1>
+      <p class="lede">A room-area calculator, recreated from an earlier practice website.</p>
+    </div>
+  </div>
+  <div class="wrap page">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Practice website, recreated</dd></div>
+      <div><dt>Tools</dt><dd>HTML, CSS, JavaScript</dd></div>
+    </dl>
+<section>
+      <h2>Calculate two room areas</h2>
+      <p>Enter the room dimensions. The starting values come from my original project description.</p>
+      <form id="carpet-form">
+        <div class="fields">
+          <div><label for="w1">Room 1 width</label><input id="w1" type="number" min="0" max="10000" step="any" value="3" required></div>
+          <div><label for="l1">Room 1 length</label><input id="l1" type="number" min="0" max="10000" step="any" value="2" required></div>
+          <div><label for="w2">Room 2 width</label><input id="w2" type="number" min="0" max="10000" step="any" value="4" required></div>
+          <div><label for="l2">Room 2 length</label><input id="l2" type="number" min="0" max="10000" step="any" value="1" required></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Calculate area</button>
+        <div id="carpet-result" class="output" aria-live="polite">Total area will appear here.</div>
+      </form>
+      <p class="note">The original source wasn't recovered, so this is a small recreation of the calculation, not the first version.</p>
+    </section>
+    <script>
+      document.getElementById('carpet-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        const n = ['w1', 'l1', 'w2', 'l2'].map(id => Number(document.getElementById(id).value));
+        const a = n[0] * n[1], b = n[2] * n[3];
+        document.getElementById('carpet-result').textContent = 'Room 1: ' + a + ' square units\nRoom 2: ' + b + ' square units\nTotal: ' + (a + b) + ' square units';
+      });
+    </script>
+    <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>Back to all projects</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
+    <ul>
+      <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>

@@ -1,1 +1,101 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mad-Libs Madness | Trippingly Analytics</title><link rel="stylesheet" href="../style.css"><style>.detail-hero{padding:38px 0 46px}.detail-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:15px}.detail-content{max-width:880px}.detail-content .project{margin:18px 0;padding:clamp(20px,4vw,34px)}.detail-content .project p:last-child{margin-bottom:0}.detail-content li{margin:8px 0}.detail-content a{overflow-wrap:anywhere}.detail-content h2{font-size:1.65rem}.detail-content h3{margin-top:20px}.detail-content form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields label{font-weight:bold;display:block}.fields input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ac9a7a;border-radius:7px;font:inherit;background:#fffdfa;color:#342c20}.detail-content button{font:inherit;cursor:pointer;background:#596641;color:white}.story{white-space:pre-wrap;background:#f6eddd;border:1px solid #d8cbb2;padding:24px;border-radius:10px;min-height:100px;line-height:1.65}.detail-content [hidden]{display:none!important}@media(max-width:520px){.fields{grid-template-columns:1fr}.detail-hero{padding:26px 0 32px}}</style></head><body><header class="hero"><div class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="mark">TA</span> Trippingly Analytics</a><div class="navlinks"><a href="../index.html#projects">All projects</a><a href="../index.html#about">About me</a></div></nav><div class="detail-hero"><p class="eyebrow">Web development · interactive game</p><h1>Mad-Libs Madness</h1><p class="intro" style="margin:0">A playable version of my original HTML, CSS, and JavaScript storytelling project.</p></div></div></header><main class="section"><div class="wrap detail-content"><section class="project"><h2>Play Mad-Libs Madness</h2><p>Fill in the words, then generate your letter from camp. This game runs entirely in your browser; your answers aren't sent anywhere.</p><form id="form"><div class="fields"><label for="relative">A relative<input id="relative" name="relative" placeholder="A relative" maxlength="80" autocomplete="off"></label><label for="adjective-1">An adjective<input id="adjective-1" name="adjective-1" placeholder="An adjective" maxlength="80" autocomplete="off"></label><label for="adjective-2">Another adjective<input id="adjective-2" name="adjective-2" placeholder="Another adjective" maxlength="80" autocomplete="off"></label><label for="adjective-3">One more adjective<input id="adjective-3" name="adjective-3" placeholder="One more adjective" maxlength="80" autocomplete="off"></label><label for="famous_person">A famous person<input id="famous_person" name="famous_person" placeholder="A famous person" maxlength="80" autocomplete="off"></label><label for="noun">A noun<input id="noun" name="noun" placeholder="A noun" maxlength="80" autocomplete="off"></label><label for="dessert">A dessert<input id="dessert" name="dessert" placeholder="A dessert" maxlength="80" autocomplete="off"></label><label for="pet_name">Your pet's name<input id="pet_name" name="pet_name" placeholder="Your pet's name" maxlength="80" autocomplete="off"></label></div><div class="actions"><button class="btn" type="submit">Generate story</button></div></form><div id="result" hidden><div class="story" id="output" aria-live="polite"></div><p style="margin-top:16px"><button class="btn" id="playAgainBtn" type="button">Play again</button></p></div></section><script src="mad-libs.js" defer></script><section class="project"><h2>Project details</h2><p>The original game demonstrates labeled inputs, DOM interaction, story generation and reset functionality. This portfolio version adapts the original story into the site’s earth-tone design, keeps user inputs as plain text, and makes the reset control accessible.</p></section><div class="project"><h2>Further reading</h2><p><a href="https://github.com/trippinglyanalytics/Mad-Libs-Madness-LamarTriplett" target="_blank" rel="noopener noreferrer">View original public repository</a></p></div><p><a href="../index.html#projects" style="font-weight:bold;color:var(--teal)">Back to all projects</a></p></div></main><footer class="footer"><div class="wrap"><span>Trippingly Analytics · Established 2024</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mad Libs Madness | Trippingly Analytics</title>
+  <meta name="description" content="Play Mad Libs Madness, a browser storytelling game by LaMar Triplett built with HTML, CSS, and JavaScript.">
+  <link rel="canonical" href="https://trippinglyanalytics.com/projects/mad-libs.html">
+  <meta name="theme-color" content="#2f432b">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trippingly Analytics">
+  <meta property="og:title" content="Mad Libs Madness | Trippingly Analytics">
+  <meta property="og:description" content="Play Mad Libs Madness, a browser storytelling game by LaMar Triplett built with HTML, CSS, and JavaScript.">
+  <meta property="og:url" content="https://trippinglyanalytics.com/projects/mad-libs.html">
+  <meta property="og:image" content="https://trippinglyanalytics.com/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaMar Triplett, Trippingly Analytics: turning complex data into confident decisions">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="38" height="38">Trippingly Analytics</a>
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
+      <ul class="nav-list" id="site-menu">
+        <li><a href="../index.html#expertise">Expertise</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-email" href="mailto:lamartriplett@trippinglyanalytics.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>All projects</a>
+      <p class="byline">JavaScript · interactive game</p>
+      <h1>Mad Libs Madness</h1>
+      <p class="lede">A playable version of my original HTML, CSS, and JavaScript storytelling project.</p>
+    </div>
+  </div>
+  <div class="wrap page">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Interactive web game</dd></div>
+      <div><dt>Tools</dt><dd>HTML, CSS, JavaScript</dd></div>
+    </dl>
+<section>
+      <h2>Play Mad Libs Madness</h2>
+      <p>Fill in the words, then generate your letter from camp. The game runs entirely in your browser; your answers aren't sent anywhere.</p>
+      <form id="form">
+        <div class="fields">
+          <div><label for="relative">A relative</label><input id="relative" name="relative" maxlength="80" autocomplete="off"></div>
+          <div><label for="adjective-1">An adjective</label><input id="adjective-1" name="adjective-1" maxlength="80" autocomplete="off"></div>
+          <div><label for="adjective-2">Another adjective</label><input id="adjective-2" name="adjective-2" maxlength="80" autocomplete="off"></div>
+          <div><label for="adjective-3">One more adjective</label><input id="adjective-3" name="adjective-3" maxlength="80" autocomplete="off"></div>
+          <div><label for="famous_person">A famous person</label><input id="famous_person" name="famous_person" maxlength="80" autocomplete="off"></div>
+          <div><label for="noun">A noun</label><input id="noun" name="noun" maxlength="80" autocomplete="off"></div>
+          <div><label for="dessert">A dessert</label><input id="dessert" name="dessert" maxlength="80" autocomplete="off"></div>
+          <div><label for="pet_name">Your pet's name</label><input id="pet_name" name="pet_name" maxlength="80" autocomplete="off"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Generate story</button>
+      </form>
+      <div id="result" class="stack" hidden>
+        <div class="output" id="output" aria-live="polite"></div>
+        <button class="btn" id="playAgainBtn" type="button">Play again</button>
+      </div>
+    </section>
+    <section>
+      <h2>Project details</h2>
+      <p>The original game collects words through labeled inputs, builds a story from them, and lets you start over. This version uses the portfolio's design, treats your inputs as plain text, and makes the reset control accessible.</p>
+    </section>
+    <section>
+      <h2>Supporting materials</h2>
+      <p><a href="https://github.com/trippinglyanalytics/Mad-Libs-Madness-LamarTriplett" target="_blank" rel="noopener noreferrer">View the repository on GitHub</a></p>
+    </section>
+    <a class="back" href="../index.html#projects"><svg class="icon" aria-hidden="true"><use href="../icons.svg#back"/></svg>Back to all projects</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
+    <ul>
+      <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+<script src="mad-libs.js" defer></script>
+</body>
+</html>
