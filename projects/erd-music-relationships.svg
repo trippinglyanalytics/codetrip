@@ -1,50 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.0 -15.0 850.0 590.0" role="img" aria-labelledby="title"><title id="title">Music entity relationship model</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#42634a"/></marker></defs><rect x="15.0" y="-15.0" width="850.0" height="590.0" rx="12" fill="#ffffff"/>
-<polyline points="170.0,350.0 220.0,350.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="720.0,160.0 680.0,160.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="280.0,130.0 280.0,100.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="220.0,160.0 160.0,160.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="340.0,160.0 370.0,160.0 390.0,160.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="280.0,190.0 280.0,230.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<polyline points="280.0,320.0 280.0,290.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="340.0,350.0 390.0,300.0 422.5,265.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="280.0,420.0 280.0,380.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="520.0,160.0 560.0,160.0" fill="none" stroke="#42634a" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="620.0,130.0 620.0,90.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="620.0,250.0 620.0,190.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="620.0,360.0 620.0,310.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="680.0,390.0 715.0,390.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="620.0,470.0 620.0,420.0" fill="none" stroke="#42634a" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="487.5,235.0 565.0,190.0" fill="none" stroke="#42634a" stroke-width="1.7" stroke-linejoin="round"/>
-<ellipse cx="280.0" cy="60.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="280.0" y="60.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Length</text>
-<ellipse cx="620.0" cy="50.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="620.0" y="50.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Name</text>
-<ellipse cx="110.0" cy="350.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="110.0" y="350.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Title</text>
-<ellipse cx="780.0" cy="160.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="780.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Bio</text>
-<ellipse cx="100.0" cy="160.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="100.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Title</text>
-<rect x="220.0" y="130.0" width="120.0" height="60.0" fill="#e2ece0" stroke="#42634a" stroke-width="1.8"/>
-<text x="280.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Song</text>
-<polygon points="280.0,230.0 340.0,260.0 280.0,290.0 220.0,260.0" fill="#dcebd8" stroke="#42634a" stroke-width="1.8"/>
-<text x="280.0" y="260.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Belongs to</text>
-<rect x="220.0" y="320.0" width="120.0" height="60.0" fill="#e2ece0" stroke="#42634a" stroke-width="1.8"/>
-<text x="280.0" y="350.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Album</text>
-<ellipse cx="280.0" cy="460.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="280.0" y="460.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Artwork URL</text>
-<polygon points="455.0,130.0 520.0,160.0 455.0,190.0 390.0,160.0" fill="#dcebd8" stroke="#42634a" stroke-width="1.8"/>
-<text x="455.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Written By</text>
-<rect x="560.0" y="130.0" width="120.0" height="60.0" fill="#e2ece0" stroke="#42634a" stroke-width="1.8"/>
-<text x="620.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Artist</text>
-<polygon points="620.0,250.0 675.0,280.0 620.0,310.0 565.0,280.0" fill="#dcebd8" stroke="#42634a" stroke-width="1.8"/>
-<text x="620.0" y="280.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Has A</text>
-<rect x="560.0" y="360.0" width="120.0" height="60.0" fill="#e2ece0" stroke="#42634a" stroke-width="1.8"/>
-<text x="620.0" y="390.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">User Account</text>
-<ellipse cx="775.0" cy="390.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="775.0" y="390.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Password</text>
-<ellipse cx="620.0" cy="510.0" rx="60.0" ry="40.0" fill="#f3f7f2" stroke="#42634a" stroke-width="1.8"/>
-<text x="620.0" y="510.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b" text-decoration="underline">Username</text>
-<polygon points="455.0,220.0 520.0,250.0 455.0,280.0 390.0,250.0" fill="#dcebd8" stroke="#42634a" stroke-width="1.8"/>
-<text x="455.0" y="250.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#17251b">Belongs to</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.0 -15.0 850.0 590.0" role="img" aria-labelledby="title"><title id="title">Music entity relationship model</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#675a46"/></marker></defs><rect x="15.0" y="-15.0" width="850.0" height="590.0" rx="12" fill="#fffdfa"/>
+<polyline points="170.0,350.0 220.0,350.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="720.0,160.0 680.0,160.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="280.0,130.0 280.0,100.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="220.0,160.0 160.0,160.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340.0,160.0 370.0,160.0 390.0,160.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="280.0,190.0 280.0,230.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="280.0,320.0 280.0,290.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340.0,350.0 390.0,300.0 422.5,265.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="280.0,420.0 280.0,380.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="520.0,160.0 560.0,160.0" fill="none" stroke="#675a46" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="620.0,130.0 620.0,90.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="620.0,250.0 620.0,190.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="620.0,360.0 620.0,310.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="680.0,390.0 715.0,390.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="620.0,470.0 620.0,420.0" fill="none" stroke="#675a46" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="487.5,235.0 565.0,190.0" fill="none" stroke="#675a46" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="280.0" cy="60.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="280.0" y="60.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Length</text>
+<ellipse cx="620.0" cy="50.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="620.0" y="50.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Name</text>
+<ellipse cx="110.0" cy="350.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="110.0" y="350.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Title</text>
+<ellipse cx="780.0" cy="160.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="780.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Bio</text>
+<ellipse cx="100.0" cy="160.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="100.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Title</text>
+<rect x="220.0" y="130.0" width="120.0" height="60.0" fill="#decfac" stroke="#596641" stroke-width="1.8"/>
+<text x="280.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Song</text>
+<polygon points="280.0,230.0 340.0,260.0 280.0,290.0 220.0,260.0" fill="#d9e2c8" stroke="#596641" stroke-width="1.8"/>
+<text x="280.0" y="260.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Belongs to</text>
+<rect x="220.0" y="320.0" width="120.0" height="60.0" fill="#decfac" stroke="#596641" stroke-width="1.8"/>
+<text x="280.0" y="350.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Album</text>
+<ellipse cx="280.0" cy="460.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="280.0" y="460.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Artwork URL</text>
+<polygon points="455.0,130.0 520.0,160.0 455.0,190.0 390.0,160.0" fill="#d9e2c8" stroke="#596641" stroke-width="1.8"/>
+<text x="455.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Written By</text>
+<rect x="560.0" y="130.0" width="120.0" height="60.0" fill="#decfac" stroke="#596641" stroke-width="1.8"/>
+<text x="620.0" y="160.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Artist</text>
+<polygon points="620.0,250.0 675.0,280.0 620.0,310.0 565.0,280.0" fill="#d9e2c8" stroke="#596641" stroke-width="1.8"/>
+<text x="620.0" y="280.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Has A</text>
+<rect x="560.0" y="360.0" width="120.0" height="60.0" fill="#decfac" stroke="#596641" stroke-width="1.8"/>
+<text x="620.0" y="390.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">User Account</text>
+<ellipse cx="775.0" cy="390.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="775.0" y="390.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Password</text>
+<ellipse cx="620.0" cy="510.0" rx="60.0" ry="40.0" fill="#f5eddc" stroke="#596641" stroke-width="1.8"/>
+<text x="620.0" y="510.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20" text-decoration="underline">Username</text>
+<polygon points="455.0,220.0 520.0,250.0 455.0,280.0 390.0,250.0" fill="#d9e2c8" stroke="#596641" stroke-width="1.8"/>
+<text x="455.0" y="250.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#342c20">Belongs to</text>
 </svg>

@@ -6,7 +6,7 @@
   <title>Relational databases and Flask APIs | Trippingly Analytics</title>
   <meta name="description" content="SQL and backend coursework by LaMar Triplett: ER diagrams, joins and CTEs, Alembic migrations, Flask REST routes, and an interactive SQL demo.">
   <link rel="canonical" href="https://trippinglyanalytics.com/projects/sql-backend.html">
-  <meta name="theme-color" content="#243b2a">
+  <meta name="theme-color" content="#2f432b">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Trippingly Analytics">
   <meta property="og:title" content="Relational databases and Flask APIs | Trippingly Analytics">
@@ -26,7 +26,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="36" height="36">Trippingly Analytics</a>
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="38" height="38">Trippingly Analytics</a>
     <nav aria-label="Main">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>Menu</button>
       <ul class="nav-list" id="site-menu">
@@ -71,12 +71,12 @@
         <div>
           <h3>Customers</h3>
           <p>4 rows; customer_id is the primary key.</p>
-          <div class="table-scroll"><table id="customers-table" aria-label="Customers"><thead><tr><th scope="col">Customer ID</th><th scope="col">Company</th></tr></thead><tbody></tbody></table></div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Customers table"><table id="customers-table" aria-label="Customers"><thead><tr><th scope="col">Customer ID</th><th scope="col">Company</th></tr></thead><tbody></tbody></table></div>
         </div>
         <div>
           <h3>Orders</h3>
           <p>5 rows, one per order; customer_id is the foreign key.</p>
-          <div class="table-scroll"><table id="orders-table" aria-label="Orders"><thead><tr><th scope="col">Order ID</th><th scope="col">Customer ID</th><th scope="col">Freight ($)</th></tr></thead><tbody></tbody></table></div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Orders table"><table id="orders-table" aria-label="Orders"><thead><tr><th scope="col">Order ID</th><th scope="col">Customer ID</th><th scope="col">Freight ($)</th></tr></thead><tbody></tbody></table></div>
         </div>
       </div>
       <div>
@@ -87,7 +87,7 @@
       <pre id="query-code" class="code"></pre>
       <p id="query-explanation"></p>
       <h3>Result</h3>
-      <div class="table-scroll"><table id="query-result" aria-label="SQL query result"><thead></thead><tbody></tbody></table></div>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Query result table"><table id="query-result" aria-label="SQL query result"><thead></thead><tbody></tbody></table></div>
       <p id="result-count" aria-live="polite"></p>
       <p><strong>Checks:</strong> 4 unique customer keys, 5 unique order keys, no unmatched order foreign keys, and $600 total freight. The order-count query totals 5 and keeps the one customer with no orders. The average is 5 / 4 = 1.25 orders per customer.</p>
     </section>
@@ -132,7 +132,7 @@
     <p>© <span id="year">2027</span> LaMar Triplett · Trippingly Analytics · Hawaiʻi · Established 2024</p>
     <ul>
       <li><a href="mailto:lamartriplett@trippinglyanalytics.com">lamartriplett@trippinglyanalytics.com</a></li>
-      <li><a href="https://www.linkedin.com/in/lamarfranktriplett" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/lamarfranktriplett/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       <li><a href="https://github.com/trippinglyanalytics" target="_blank" rel="noopener noreferrer">GitHub</a></li>
     </ul>
   </div>

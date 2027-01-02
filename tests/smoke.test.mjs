@@ -5,14 +5,28 @@ import { test } from 'node:test';
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('style.css', 'utf8');
 test('portfolio content and local navigation', () => {
-  for (const value of ['Trippingly Analytics', 'Established 2024', 'pursuing CompTIA Security+', 'Fictional sample records', 'linkedin.com/in/lamarfranktriplett', 'github.com/trippinglyanalytics', 'id="projects"']) assert.ok(html.includes(value), value);
+  for (const value of ['Trippingly Analytics', 'Established 2024', 'pursuing CompTIA Security+', 'Fictional sample records', 'linkedin.com/in/lamarfranktriplett/', 'github.com/trippinglyanalytics', 'id="projects"']) assert.ok(html.includes(value), value);
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]));
   for (const link of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(link[1]), link[1]);
   for (const forbidden of ['shipyard4navy', 'trippingly_analytics-workshop2']) assert.ok(!html.includes(forbidden), forbidden);
 });
 test('brand palette and built assets', () => {
-  for (const colour of ['#243b2a', '#42634a', '#a7c4a0', '#f8faf7', '#17251b']) assert.ok(css.toLowerCase().includes(colour), colour);
+  for (const colour of ['#2f432b', '#dfca9d', '#f6eddd', '#d8e1ce', '#fffdfa']) assert.ok(css.toLowerCase().includes(colour), colour);
+  assert.match(css, /font: 1rem\/1\.6 Arial, Helvetica, sans-serif/);
+  for (const file of fs.readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'))) assert.ok(fs.readFileSync('dist/'+file,'utf8').includes('<meta name="theme-color" content="#2f432b">'), file);
+  assert.ok(fs.readFileSync('dist/favicon.svg','utf8').includes('#DFCA9D'));
   for (const file of ['index.html','style.css','script.js']) assert.ok(fs.existsSync('dist/'+file), file);
+});
+
+test('every LinkedIn link uses the canonical profile URL', () => {
+  const profile = 'https://www.linkedin.com/in/lamarfranktriplett/';
+  for (const file of fs.readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'))) {
+    const links = fs.readFileSync('dist/'+file,'utf8').match(/https?:\/\/[^"\s]*linkedin\.com[^"\s]*/g) || [];
+    assert.ok(links.length, file);
+    for (const link of links) assert.equal(link, profile, file);
+  }
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(data['@graph'].find(x => x['@type'] === 'Person').sameAs.includes(profile));
 });
 
 test('all internal project links build and Mad-Libs story escapes markup via text output', async () => {
